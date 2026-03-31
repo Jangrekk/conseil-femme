@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="wo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jigéenu Sëykat - 50 Ndénkaan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #d4a373;
+            --secondary: #faedcd;
+            --accent: #e29578;
+            --text: #1d3557;
+            --bg: #fefae0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.6; }
+
+        header {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1518173946687-a4c8a9833d8e?auto=format&fit=crop&q=80&w=1000');
+            background-size: cover; background-position: center;
+            height: 35vh; display: flex; align-items: center; justify-content: center; text-align: center; color: white; padding: 20px;
+        }
+
+        header h1 { font-family: 'Playfair Display', serif; font-size: 2.2rem; margin-bottom: 10px; }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        
+        .search-box { margin: -40px auto 30px; position: relative; z-index: 10; max-width: 600px; width: 95%; }
+        #searchBar { 
+            width: 100%; padding: 18px 25px; border-radius: 50px; border: none; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15); font-size: 1rem; outline: none;
+        }
+
+        .card { 
+            background: white; border-radius: 20px; padding: 30px; margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-left: 6px solid var(--accent);
+            transition: transform 0.3s ease;
+        }
+        .card:hover { transform: translateY(-5px); }
+        .card h2 { color: var(--accent); font-family: 'Playfair Display', serif; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; font-size: 1.3rem; }
+        
+        .footer { text-align: center; padding: 40px 20px; color: #555; font-size: 0.9rem; background: var(--secondary); margin-top: 30px; }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8rem; }
+            .card { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div>
+        <h1>Jigéenu Sëykat</h1>
+        <p>50 Ndénkaan yu am solo ngir am sëy bu barkeel</p>
+    </div>
+</header>
+
+<div class="container">
+    <div class="search-box">
+        <input type="text" id="searchBar" placeholder="Rëbb ab ndénkaan (ex: diine, jikko)..." onkeyup="search()">
+    </div>
+    <div id="app"></div>
+</div>
+
+<footer class="footer">
+    <p>Liggeey bi mungi bawoo ci téere "Jigéenu sëykat"</p>
+    <p>Alxamis, 10 Fewriyee 2022</p>
+</footer>
+<link rel="manifest" href="manifest.json">
+
+<script>
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('sw.js')
+      .then(() => console.log("Mode hors-ligne activé !"))
+      .catch((err) => console.log("Erreur SW", err));
+  }
+</script>
+
+
+<script>
+const advices = [
+    { t: "1. Sàmm sa diine", c: "Diine nag bu ñu ko waxee lépp luy ag mbaaax ma nga ca biir, niki jikko nga xam ne moom rekk a dul jeex." },
+    { t: "2. Jaamu Yalla gu rëy", c: "Xamal ne dugg nga ci jaamu Yalla gu rëy, jaamu Yalla gënu koo rëy! Sa buntu àjjana moo ngi fii." },
+    { t: "3. Jiital Yalla ci kër gi", c: "Ci sa biir kër na nga ca jiital Yalla, moo xam am nga ca jaajëf walla déet... Yalla rekk a tax ngay def." },
+    { t: "4. Matal àq yi", c: "Jigéen du matal àq yi dox digganteem ak Boroomam lu dul dafa matale àqi boroom këram ba noppi." },
+    { t: "5. Rafetal say jikko", c: "Ab taar day jeex waaye jikko moom rekk mooy ndox mi man a suuxat garabug mbëggeel." },
+    { t: "6. Fonku sa boroom-kër", c: "Lépp lu mu la digal na la jaral sa bakkan, lu mu la tere moom bu ko sax jege." },
+    { t: "7. Fonku lu mu fonku", c: "Koo bëggal la mu bëgg rekk yaa ngay gën a sori ci xolam." },
+    { t: "8. Sàmm sa boroom kër", c: "Sàmmal ko këram, alalam ba bu dara yàqu, ba ci ab deram." },
+    { t: "9. Jéggal njuumte", c: "Saa yu la sa boroom-kër tooñee nga jéggal ko, xamal ne njuumte du lu man a ñàkk ci nit." },
+    { t: "10. Naxtaan", c: "Magum jëmm deesu ko yaraat waaye boo naxtaanee, man ngaa am li nga bëgg." },
+    { t: "11. Sujóotal boroom-kër", c: "Bu doon digal kenn mu sujóotal kenn, kon jigéen lay digal mu sujóotal boroom-këram." },
+    { t: "12. Boroom-kër du moroom", c: "Boroom-kër du moroom, sang la, kilifa la." },
+    { t: "13. Nangul sa njuumte", c: "Boo juumee nangul ne juum nga... dëggu mooy boo gisee dëgg wax ko." },
+    { t: "14. Bul rëy mukk", c: "Jikko ji gën a bon ci jigéen mooy rëy." },
+    { t: "15. Woyof", c: "Ab sëykat dëgg day ñàkk jom ci kanamu boroom-këram." },
+    { t: "16. Fulla ci sa bopp", c: "Bul nangu kenn yab la, yab sa boroom-kër walla sax yab sag njaboot di ko jaare ci yaw." },
+    { t: "17. Jéggalu", c: "Bu la sa boroom-kër tooñee sax jéggalu ko, di ko sax dogal ngànt." },
+    { t: "18. Xam waxtu", c: "Looy wax ak sa boroom-kër na nga xam waxtu wa ak nakala... bàyyil ba dereetam sedd." },
+    { t: "19. Dégg ndigal", c: "Jigéenu sëykat dafay dégg ndigal, sa boroom-kër lu mu la tere bu mu la ca gisati mukk." },
+    { t: "20. Nooy", c: "Yàlla dafa sàkk jigéen mu nooyal ay céram, kàddoom noonu, moo tax li ko war mooy mu jigéene." },
+    { t: "21. Nobate", c: "Jigéen day nob boroom-këram, di ko fésal ci ay waxam ak i jëfam." },
+    { t: "22. Bul jàpp lu jàll", c: "Jigéen du gaaw a mer rawatina nag di ko jàpp, waaye day jéllale lu bari." },
+    { t: "23. Bégloo boroom-kër", c: "Fexeel ba saa yu la sa boroom-kër xoolee ab xolam sedd." },
+    { t: "24. Ag cet", c: "Jigéen jikko ju man a daje ci moom bu saltee yàq na lépp." },
+    { t: "25. Dëggu", c: "Bul fen mukk sa boroom-kër, lu mu metti metti waxal dëgg." },
+    { t: "26. Sutura", c: "Bu kenn xam li nga am ak li nga ñàkk, na nga suturaal sa boroom-kër." },
+    { t: "27. Bul doon boroom laaj", c: "Bul def foo toll di laaj, bu manul a ñàkk, na la leer ne yor na ko." },
+    { t: "28. Doon xaritam", c: "Fexeel ba sa boroom-kër na doon sa xarit, lépp luy lu baax nga di ko ko digal." },
+    { t: "29. Sant ko", c: "Sant sa boroom-kër di ko gëram, di ko wan ne yaw de yaay ki gën ci góor ñi." },
+    { t: "30. Royuwaay", c: "Na nga doon misaal ci jigéenu sëykat, fexeel ba bu sa doom dee sëyi, ñu ne ko melal ne sa yaay." },
+    { t: "31. Bokki boroom-kër", c: "Rafetal sa diggante ak sa bokki boroom-kër... fexeel ba ñu def la ni doom ju ñu jur." },
+    { t: "32. Muñ", c: "Ab sëy du tàngal boo xam ne dangay macc rekk muy neex... fàww danga koy muñ." },
+    { t: "33. Doylu", c: "Jigéen day doylu, lu boroom-këram am mu fees bëtam." },
+    { t: "34. Man a togg", c: "Xoromus jigéen mooy man a togg... kon jigéen day togg lu neex di wax wax ju neex." },
+    { t: "35. Xam sa boroom-kër", c: "Xam ko bu wér, xam la mu begg ci lekk yi, ci naan yi, xam sa boroom-kër ci lépp." },
+    { t: "36. Roytéef", c: "Na nga ko sëye noonu ba ñu teg ci seen i gët, wan leen ne nii la ñuy toppatoo boroom-kër." },
+    { t: "37. Dogu", c: "Boo dogoo ne sama sëy bii danaa ci ame doom yu ñépp naw... Yàlla gatandu la." },
+    { t: "38. Bul wor mukk", c: "Bul mas a wor, bul mas a tas yaakaar, bokk na ci wor nag góor am ci yaw yaakaar ba takk la." },
+    { t: "39. Wax ak kilifa", c: "Booy wax ak moom na nga wax ak moom ci anamug teggin ak yar." },
+    { t: "40. Woowe tur yu neex", c: "Dee ko woowe tur yu neex, daa bokk ci yi jigéen war a jàng." },
+    { t: "41. Dundale mbëggeel", c: "Mbëggeel dees koy suuxat... fexeel ba dundal sa mbëggeel." },
+    { t: "42. Joŋe", c: "Jigéen nga joŋe, mokk pooj, mane fu ne... doonal xarit, wéttal ba bu génnee xelam du jug ci yaw." },
+    { t: "43. Yewwu", c: "Ñor ba jafe-jafe bu am ci sa boroom-kër, nga lijjanti ko ndànk." },
+    { t: "44. Yërmaande", c: "Am yërmaande ci sa boroom-kër te di ko fésal... coono yi ngay daj suba ak ngoon, te nun rekk tax." },
+    { t: "45. Àq ci bànneex", c: "Bànneexu, baane ak yaw, kon dafa araam ci yaw nga koy tere sa bopp ci lu dul ngànt." },
+    { t: "46. Ñaanal ko", c: "Deel tàllal say yoxo sa Boroom di ko ñaan li nga bëgg tey saraxe." },
+    { t: "47. Yaatu", c: "Jigéen Yàlla da koo sàkk ngir mu war a doon wéeruwaayu boroom-këram ak ug njabootam." },
+    { t: "48. Téye sab tànk", c: "Na nga toog ci sa kër lu dul lu manul a ñàkk te nga am ci ndigal." },
+    { t: "49. Fiir", c: "Fiir nag mooy rekk bëgg sa boroom-kër bëgg gu ëpp ba mel ne gëmewoo ko." },
+    { t: "50. Téye mbóot", c: "Bu kenn xam li ngay dund ak sa boroom-kër ci kaw lal bi, dafa araam nga di ko génne." }
+];
+
+const render = (items) => {
+    const app = document.getElementById('app');
+    app.innerHTML = items.map(i => `
+        <div class="card">
+            <h2>${i.t}</h2>
+            <p>${i.c}</p>
+        </div>
+    `).join('');
+}
+
+const search = () => {
+    const q = document.getElementById('searchBar').value.toLowerCase();
+    render(advices.filter(i => i.t.toLowerCase().includes(q) || i.c.toLowerCase().includes(q)));
+}
+
+render(advices);
+</script>
+</body>
+</html>

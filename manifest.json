@@ -1,0 +1,15 @@
+{
+  "name": "Jigéenu Sëykat",
+  "short_name": "Sëykat",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#fefae0",
+  "theme_color": "#d4a373",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/190/190614.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
